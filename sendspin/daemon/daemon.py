@@ -258,7 +258,8 @@ class SendspinDaemon:
                 if self._client is client:
                     self._client = None
                 return
-            except Exception:
+            except Exception as e:
+                print(e)
                 logger.exception("Error during server handshake")
                 await self._handle_disconnect()
                 if self._client is client:
